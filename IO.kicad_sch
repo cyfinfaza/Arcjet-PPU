@@ -4206,7 +4206,7 @@
 		)
 		(uuid "f7e82810-f841-478e-bd4a-e2f31026fc5a")
 	)
-	(global_label "V_SENSE_12"
+	(global_label "V_SENSE_12V"
 		(shape output)
 		(at 162.56 66.04 0)
 		(effects
