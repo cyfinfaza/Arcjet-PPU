@@ -1,0 +1,46 @@
+(version 1)
+
+# ARC_P (anode, chassis earth) to the floating board domain
+(rule "ARC_P to floating, outer"
+	(layer outer)
+	(condition "A.NetName == 'Net-(D2-K)' && B.NetName != 'Net-(D2-K)' && B.NetName != 'Net-(D2-A)' && B.NetName != 'Net-(R19-Pad2)' && B.NetName != 'Net-(D6-A)' && B.NetName != 'Net-(D10-K)' && B.NetName != 'Net-(D10-A)' && B.NetName != 'Net-(R18-Pad2)' && B.NetName != 'Net-(R14-Pad2)'")
+	(constraint clearance (min 8.5mm))
+	(constraint creepage (min 8.5mm)))
+
+(rule "ARC_P to floating, inner"
+	(layer inner)
+	(condition "A.NetName == 'Net-(D2-K)' && B.NetName != 'Net-(D2-K)'")
+	(constraint clearance (min 4.3mm)))
+
+# Ignition string and divider nodes to low-voltage copper
+(rule "HV nodes above 1 kV"
+	(layer outer)
+	(condition "(A.NetName == 'Net-(D2-A)' || A.NetName == 'Net-(R19-Pad2)') && B.NetName != 'Net-(D2-K)' && B.NetName != 'Net-(D2-A)' && B.NetName != 'Net-(R19-Pad2)' && B.NetName != 'Net-(D6-A)' && B.NetName != 'Net-(D10-K)' && B.NetName != 'Net-(D10-A)' && B.NetName != 'Net-(R18-Pad2)' && B.NetName != 'Net-(R14-Pad2)'")
+	(constraint clearance (min 7mm)))
+
+(rule "HV nodes 550 to 825 V"
+	(layer outer)
+	(condition "(A.NetName == 'Net-(D6-A)' || A.NetName == 'Net-(D10-K)' || A.NetName == 'Net-(R18-Pad2)') && B.NetName != 'Net-(D2-K)' && B.NetName != 'Net-(D2-A)' && B.NetName != 'Net-(R19-Pad2)' && B.NetName != 'Net-(D6-A)' && B.NetName != 'Net-(D10-K)' && B.NetName != 'Net-(D10-A)' && B.NetName != 'Net-(R18-Pad2)' && B.NetName != 'Net-(R14-Pad2)'")
+	(constraint clearance (min 4.5mm)))
+
+(rule "HV nodes below 350 V"
+	(layer outer)
+	(condition "(A.NetName == 'Net-(D10-A)' || A.NetName == 'Net-(R14-Pad2)') && B.NetName != 'Net-(D2-K)' && B.NetName != 'Net-(D2-A)' && B.NetName != 'Net-(R19-Pad2)' && B.NetName != 'Net-(D6-A)' && B.NetName != 'Net-(D10-K)' && B.NetName != 'Net-(D10-A)' && B.NetName != 'Net-(R18-Pad2)' && B.NetName != 'Net-(R14-Pad2)'")
+	(constraint clearance (min 2.5mm)))
+
+(rule "HV node to HV node"
+	(condition "(A.NetName == 'Net-(D2-K)' || A.NetName == 'Net-(D2-A)' || A.NetName == 'Net-(R19-Pad2)' || A.NetName == 'Net-(D6-A)' || A.NetName == 'Net-(D10-K)' || A.NetName == 'Net-(R18-Pad2)' || A.NetName == 'Net-(D10-A)' || A.NetName == 'Net-(R14-Pad2)') && (B.NetName == 'Net-(D2-K)' || B.NetName == 'Net-(D2-A)' || B.NetName == 'Net-(R19-Pad2)' || B.NetName == 'Net-(D6-A)' || B.NetName == 'Net-(D10-K)' || B.NetName == 'Net-(R18-Pad2)' || B.NetName == 'Net-(D10-A)' || B.NetName == 'Net-(R14-Pad2)')")
+	(constraint clearance (min 2.5mm)))
+
+# Isolation barriers
+(rule "USB isolation barrier"
+	(condition "(A.NetName == 'GND_USB' || A.NetName == '+5V_USB' || A.NetName == '+3V3_USB' || A.NetName == 'USB+' || A.NetName == 'USB-' || A.NetName == 'Net-(U6-UD+)' || A.NetName == 'Net-(U6-UD-)' || A.NetName == 'Net-(J3-CC1)' || A.NetName == 'Net-(J3-CC2)') && !(B.NetName == 'GND_USB' || B.NetName == '+5V_USB' || B.NetName == '+3V3_USB' || B.NetName == 'USB+' || B.NetName == 'USB-' || B.NetName == 'Net-(U6-UD+)' || B.NetName == 'Net-(U6-UD-)' || B.NetName == 'Net-(J3-CC1)' || B.NetName == 'Net-(J3-CC2)' || B.NetName == '' || B.NetName == 'unconnected-*')")
+	(constraint clearance (min 7mm)))
+
+(rule "CAN isolation barrier"
+	(condition "(A.NetName == 'GND_CAN' || A.NetName == '+5V_CANISO' || A.NetName == 'Net-(J7-Pin_1)' || A.NetName == 'Net-(J7-Pin_2)') && !(B.NetName == 'GND_CAN' || B.NetName == '+5V_CANISO' || B.NetName == 'Net-(J7-Pin_1)' || B.NetName == 'Net-(J7-Pin_2)' || B.NetName == '' || B.NetName == 'unconnected-*')")
+	(constraint clearance (min 7mm)))
+
+(rule "12 V input isolation barrier"
+	(condition "(A.NetName == 'GND_EXT' || A.NetName == '+12V_EXT' || A.NetName == 'Net-(F1-Pad1)' || A.NetName == 'Net-(D15-A)') && !(B.NetName == 'GND_EXT' || B.NetName == '+12V_EXT' || B.NetName == 'Net-(F1-Pad1)' || B.NetName == 'Net-(D15-A)' || B.NetName == '')")
+	(constraint clearance (min 7mm)))
