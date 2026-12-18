@@ -1,0 +1,1 @@
+The USB D+ and D- traces differ by up to about 1.5 mm: D+ is about 1.5 mm longer with the plug one way up, and D- is about 1 mm longer when it is flipped, because D- then also goes through the short link between J3 pins A7 and B7. This is should be fine the difference delays the signal by only about 0.01 ns.
